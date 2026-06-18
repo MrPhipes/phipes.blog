@@ -29,6 +29,18 @@ public sealed class PhipesBlogRoutes
     /// <summary>Raíz del panel de administración. Por defecto <c>/admin</c>.</summary>
     public string Admin { get; set; } = "/admin";
 
+    /// <summary>
+    /// Si se exponen las páginas públicas (blog, proyectos, contacto, sobre-mí). Un host que solo
+    /// aloja el panel (ej. el back office de pacificdev.cl) las apaga para no publicarlas.
+    /// </summary>
+    public bool PublicPagesEnabled { get; set; } = true;
+
+    /// <summary>
+    /// Si se expone el panel de administración (<c>/admin/*</c>). Un host público (ej. pacificdev.cl)
+    /// lo apaga: la administración vive en el back office, no en el sitio público.
+    /// </summary>
+    public bool AdminPagesEnabled { get; set; } = true;
+
     /// <summary>Detalle de un post: <c>{Blog}/{slug}</c>.</summary>
     public string BlogPost => Under(Blog, "{slug}");
 

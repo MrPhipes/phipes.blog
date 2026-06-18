@@ -20,6 +20,16 @@ internal sealed class PhipesBlogRouteConvention(PhipesBlogRoutes routes) : IPage
         if (!string.Equals(model.AreaName, "PhipesBlog", StringComparison.Ordinal))
             return;
 
+        // El panel vive bajo /Admin; el resto son páginas públicas. Un host puede apagar cualquiera
+        // de los dos grupos (back office = solo admin; sitio público = solo público): se quitan los
+        // selectores y la página deja de tener ruta (404), sin tocar las vistas.
+        var isAdminPage = model.ViewEnginePath.StartsWith("/Admin", StringComparison.Ordinal);
+        if ((isAdminPage && !routes.AdminPagesEnabled) || (!isAdminPage && !routes.PublicPagesEnabled))
+        {
+            model.Selectors.Clear();
+            return;
+        }
+
         // ViewEnginePath es la ruta de la página dentro de Areas/PhipesBlog/Pages (ej. "/Blog/Index").
         var template = model.ViewEnginePath switch
         {
