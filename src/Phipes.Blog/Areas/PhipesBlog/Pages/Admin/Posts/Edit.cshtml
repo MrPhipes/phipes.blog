@@ -1,5 +1,6 @@
 @page "/admin/posts/edit"
 @model Phipes.Blog.Areas.PhipesBlog.Pages.Admin.Posts.EditModel
+@inject IPhipesBlogLinks Links
 @{
     ViewData["Title"] = Model.IsNew ? "Nuevo post" : "Editar post";
 }
@@ -62,7 +63,7 @@
                         <input asp-for="TagsCsv" class="form-control" placeholder="markdown, ef-core" />
                     </div>
                     <button type="submit" class="btn btn-primary w-100">Guardar</button>
-                    <a href="/admin/posts" class="btn btn-link w-100">Cancelar</a>
+                    <a href="@Links.AdminPosts" class="btn btn-link w-100">Cancelar</a>
                 </div>
             </div>
         </div>

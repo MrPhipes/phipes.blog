@@ -1,5 +1,6 @@
 @page "/admin/posts"
 @model Phipes.Blog.Areas.PhipesBlog.Pages.Admin.Posts.IndexModel
+@inject IPhipesBlogLinks Links
 @{
     ViewData["Title"] = "Posts";
 }
@@ -8,7 +9,7 @@
 
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h1 class="h3 mb-0">Posts</h1>
-    <a class="btn btn-primary" href="/admin/posts/edit">+ Nuevo post</a>
+    <a class="btn btn-primary" href="@Links.AdminPostEdit()">+ Nuevo post</a>
 </div>
 
 <div class="table-responsive">
@@ -21,13 +22,13 @@
         {
             <tr>
                 <td>
-                    <a href="/admin/posts/edit?id=@p.Id">@p.Title</a>
+                    <a href="@Links.AdminPostEdit(p.Id)">@p.Title</a>
                     <div class="small text-muted">/@p.Slug</div>
                 </td>
                 <td><span class="badge text-bg-secondary">@p.Categories.FirstOrDefault()</span></td>
                 <td class="small">@(p.PublishedAt?.ToString("dd MMM yyyy") ?? "—")</td>
                 <td class="text-end">
-                    <a class="btn btn-sm btn-outline-secondary" href="/blog/@p.Slug" target="_blank">Ver</a>
+                    <a class="btn btn-sm btn-outline-secondary" href="@Links.BlogPost(p.Slug)" target="_blank">Ver</a>
                     <form method="post" asp-page-handler="Delete" class="d-inline"
                           onsubmit="return confirm('¿Eliminar este post?');">
                         <input type="hidden" name="id" value="@p.Id" />

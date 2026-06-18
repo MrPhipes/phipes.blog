@@ -1,5 +1,6 @@
 @page "/admin/projects"
 @model Phipes.Blog.Areas.PhipesBlog.Pages.Admin.Projects.IndexModel
+@inject IPhipesBlogLinks Links
 @{
     ViewData["Title"] = "Proyectos";
 }
@@ -8,7 +9,7 @@
 
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h1 class="h3 mb-0">Proyectos</h1>
-    <a class="btn btn-primary" href="/admin/projects/edit">+ Nuevo proyecto</a>
+    <a class="btn btn-primary" href="@Links.AdminProjectEdit()">+ Nuevo proyecto</a>
 </div>
 
 <div class="table-responsive">
@@ -21,13 +22,13 @@
         {
             <tr>
                 <td>
-                    <a href="/admin/projects/edit?id=@p.Id">@p.Title</a>
+                    <a href="@Links.AdminProjectEdit(p.Id)">@p.Title</a>
                     <div class="small text-muted">/@p.Slug</div>
                 </td>
                 <td class="small">@(p.ClientName ?? "—")</td>
                 <td>@(p.IsFeatured ? "★" : "")</td>
                 <td class="text-end">
-                    <a class="btn btn-sm btn-outline-secondary" href="/proyectos/@p.Slug" target="_blank">Ver</a>
+                    <a class="btn btn-sm btn-outline-secondary" href="@Links.ProjectDetail(p.Slug)" target="_blank">Ver</a>
                     <form method="post" asp-page-handler="Delete" class="d-inline"
                           onsubmit="return confirm('¿Eliminar este proyecto?');">
                         <input type="hidden" name="id" value="@p.Id" />

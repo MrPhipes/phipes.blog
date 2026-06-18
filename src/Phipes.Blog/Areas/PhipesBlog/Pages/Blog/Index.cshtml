@@ -1,5 +1,6 @@
 @page "/blog"
 @model Phipes.Blog.Areas.PhipesBlog.Pages.Blog.IndexModel
+@inject IPhipesBlogLinks Links
 @{
     ViewData["Title"] = "Blog";
     ViewData["Description"] = "Notas técnicas sobre .NET, integraciones ERP, control de gestión y homelab. Lecciones que vale la pena documentar.";
@@ -23,7 +24,7 @@ else
                 <article class="pb-postcard card h-100 border-0 shadow-sm">
                     @if (!string.IsNullOrEmpty(post.CoverImageUrl))
                     {
-                        <a href="/blog/@post.Slug" class="pb-postcard-media">
+                        <a href="@Links.BlogPost(post.Slug)" class="pb-postcard-media">
                             <img src="@post.CoverImageUrl" alt="@post.Title" loading="lazy" />
                         </a>
                     }
@@ -37,10 +38,10 @@ else
                             <span class="pb-readtime">· @post.ReadingMinutes min</span>
                         </div>
                         <h2 class="h4 pb-postcard-title">
-                            <a href="/blog/@post.Slug">@post.Title</a>
+                            <a href="@Links.BlogPost(post.Slug)">@post.Title</a>
                         </h2>
                         <p class="pb-postcard-excerpt text-muted flex-grow-1">@post.Summary</p>
-                        <a class="pb-readmore" href="/blog/@post.Slug">Leer más <i class="fas fa-arrow-right"></i></a>
+                        <a class="pb-readmore" href="@Links.BlogPost(post.Slug)">Leer más <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </article>
             </div>

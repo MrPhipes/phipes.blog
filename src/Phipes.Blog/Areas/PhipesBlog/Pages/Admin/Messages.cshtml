@@ -1,5 +1,6 @@
 @page "/admin/messages"
 @model Phipes.Blog.Areas.PhipesBlog.Pages.Admin.MessagesModel
+@inject IPhipesBlogLinks Links
 @{
     ViewData["Title"] = "Mensajes";
 }
@@ -12,7 +13,7 @@
         @foreach (var (key, label) in Phipes.Blog.Areas.PhipesBlog.Pages.Admin.MessagesModel.FilterTabs)
         {
             <li class="nav-item">
-                <a class="nav-link @(Model.Filter == key ? "active" : "")" href="/admin/messages?f=@key">
+                <a class="nav-link @(Model.Filter == key ? "active" : "")" href="@Links.AdminMessages(key)">
                     @label@(key == "new" && Model.CountNew > 0 ? $" ({Model.CountNew})" : "")
                 </a>
             </li>

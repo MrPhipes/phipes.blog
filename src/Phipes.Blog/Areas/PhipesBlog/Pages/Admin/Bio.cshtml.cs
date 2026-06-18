@@ -1,11 +1,12 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Phipes.Blog.Domain;
+using Phipes.Blog.Routing;
 using Phipes.Blog.Services;
 
 namespace Phipes.Blog.Areas.PhipesBlog.Pages.Admin;
 
-public sealed class BioModel(IBioService bio) : PageModel
+public sealed class BioModel(IBioService bio, IPhipesBlogLinks links) : PageModel
 {
     [BindProperty] public string DisplayName { get; set; } = string.Empty;
     [BindProperty] public string? Headline { get; set; }
@@ -46,7 +47,7 @@ public sealed class BioModel(IBioService bio) : PageModel
         profile.GithubUsername = GithubUsername;
         profile.SummaryMarkdown = SummaryMarkdown;
         await bio.SaveProfileAsync(profile, ct);
-        return Redirect("/admin/bio");
+        return Redirect(links.AdminBio);
     }
 
     public async Task<IActionResult> OnPostAddEntryAsync(CancellationToken ct)
@@ -65,13 +66,13 @@ public sealed class BioModel(IBioService bio) : PageModel
                 IsCurrent = NewIsCurrent,
             }, ct);
         }
-        return Redirect("/admin/bio");
+        return Redirect(links.AdminBio);
     }
 
     public async Task<IActionResult> OnPostDeleteEntryAsync(int entryId, CancellationToken ct)
     {
         await bio.DeleteEntryAsync(entryId, ct);
-        return Redirect("/admin/bio");
+        return Redirect(links.AdminBio);
     }
 
     private async Task LoadAsync(CancellationToken ct)

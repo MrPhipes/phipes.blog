@@ -19,9 +19,11 @@ public sealed class PhipesBlogOptions
     public string AuthorRole { get; set; } = "BlogAuthor";
 
     /// <summary>Prefijo de ruta del área pública del blog (ej. "/blog").</summary>
+    [Obsolete("Las rutas ahora se configuran con PhipesBlogBuilder.UseRoutes(r => r.Blog = \"...\"). Este campo ya no afecta el ruteo.")]
     public string PublicRoutePrefix { get; set; } = "/blog";
 
     /// <summary>Prefijo de ruta del panel de administración (ej. "/admin").</summary>
+    [Obsolete("Las rutas ahora se configuran con PhipesBlogBuilder.UseRoutes(r => r.Admin = \"...\"). Este campo ya no afecta el ruteo.")]
     public string AdminRoutePrefix { get; set; } = "/admin";
 
     /// <summary>Si los comentarios quedan en <c>Pending</c> hasta que un admin los apruebe.</summary>

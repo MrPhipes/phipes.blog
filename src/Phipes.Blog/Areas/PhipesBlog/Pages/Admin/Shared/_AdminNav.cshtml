@@ -1,3 +1,4 @@
+@inject IPhipesBlogLinks Links
 <nav class="navbar navbar-expand-lg admin-nav mb-4 rounded">
     <div class="container-fluid">
         <span class="navbar-brand fw-semibold">Administración</span>
@@ -8,13 +9,13 @@
         </button>
         <div class="collapse navbar-collapse" id="adminNavLinks">
             <ul class="navbar-nav gap-2">
-                <li class="nav-item"><a class="nav-link" href="/admin">Inicio</a></li>
-                <li class="nav-item"><a class="nav-link" href="/admin/posts">Posts</a></li>
-                <li class="nav-item"><a class="nav-link" href="/admin/projects">Proyectos</a></li>
-                <li class="nav-item"><a class="nav-link" href="/admin/bio">Bio</a></li>
-                <li class="nav-item"><a class="nav-link" href="/admin/resume">Currículum</a></li>
-                <li class="nav-item"><a class="nav-link" href="/admin/comments">Comentarios</a></li>
-                <li class="nav-item"><a class="nav-link" href="/admin/messages">Mensajes</a></li>
+                <li class="nav-item"><a class="nav-link" href="@Links.Admin">Inicio</a></li>
+                <li class="nav-item"><a class="nav-link" href="@Links.AdminPosts">Posts</a></li>
+                <li class="nav-item"><a class="nav-link" href="@Links.AdminProjects">Proyectos</a></li>
+                <li class="nav-item"><a class="nav-link" href="@Links.AdminBio">Bio</a></li>
+                <li class="nav-item"><a class="nav-link" href="@Links.AdminResume">Currículum</a></li>
+                <li class="nav-item"><a class="nav-link" href="@Links.AdminComments">Comentarios</a></li>
+                <li class="nav-item"><a class="nav-link" href="@Links.AdminMessages()">Mensajes</a></li>
             </ul>
             <a class="btn btn-sm btn-outline-secondary ms-lg-auto mt-2 mt-lg-0" href="/" target="_blank">Ver sitio</a>
         </div>

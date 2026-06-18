@@ -3,11 +3,12 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Phipes.Blog.Abstractions;
 using Phipes.Blog.Domain;
+using Phipes.Blog.Routing;
 using Phipes.Blog.Services;
 
 namespace Phipes.Blog.Areas.PhipesBlog.Pages.Admin.Posts;
 
-public sealed class EditModel(IBlogService blog, IImageStorage images) : PageModel
+public sealed class EditModel(IBlogService blog, IImageStorage images, IPhipesBlogLinks links) : PageModel
 {
     [BindProperty] public PostEditModel Input { get; set; } = new();
     [BindProperty] public IFormFile? CoverFile { get; set; }
@@ -45,7 +46,7 @@ public sealed class EditModel(IBlogService blog, IImageStorage images) : PageMod
         }
 
         await blog.SaveAsync(Input, ct);
-        return Redirect("/admin/posts");
+        return Redirect(links.AdminPosts);
     }
 
     private static List<string> Split(string? csv)

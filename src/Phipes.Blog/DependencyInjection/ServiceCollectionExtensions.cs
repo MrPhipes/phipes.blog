@@ -1,7 +1,9 @@
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Phipes.Blog.Abstractions;
+using Phipes.Blog.Routing;
 using Phipes.Blog.Services;
 
 namespace Phipes.Blog.DependencyInjection;
@@ -27,6 +29,15 @@ public static class ServiceCollectionExtensions
 
         services.AddHttpContextAccessor();
 
+        // Rutas configurables: una sola instancia es la fuente de verdad. Alimenta la convención que
+        // reescribe los @page y el helper de enlaces de las vistas. El host la ajusta vía builder.UseRoutes;
+        // si no la toca, conserva las rutas de phipes.cl (preset por defecto). La convención y el helper la
+        // capturan por referencia, así que basta mutarla antes de construir la app.
+        var routes = new PhipesBlogRoutes();
+        services.AddSingleton(routes);
+        services.AddSingleton<IPhipesBlogLinks>(new PhipesBlogLinks(routes));
+        services.Configure<RazorPagesOptions>(o => o.Conventions.Add(new PhipesBlogRouteConvention(routes)));
+
         // Seams por defecto (el host los puede reemplazar vía el builder).
         services.TryAddScoped<IBlogTenantResolver, DefaultTenantResolver>();
         services.TryAddScoped<IBlogUserContext, HttpContextBlogUserContext>();
@@ -48,6 +59,6 @@ public static class ServiceCollectionExtensions
             .AddPolicy(PhipesBlogPolicies.ManageContent, p => p.RequireRole(snapshot.AdminRole))
             .AddPolicy(PhipesBlogPolicies.Author, p => p.RequireRole(snapshot.AdminRole, snapshot.AuthorRole));
 
-        return new PhipesBlogBuilder(services);
+        return new PhipesBlogBuilder(services, routes);
     }
 }

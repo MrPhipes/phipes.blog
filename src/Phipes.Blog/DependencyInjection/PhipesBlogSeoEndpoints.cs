@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
+using Phipes.Blog.Routing;
 using Phipes.Blog.Services;
 
 namespace Phipes.Blog.DependencyInjection;
@@ -20,6 +21,7 @@ public static class PhipesBlogSeoEndpoints
         {
             var blog = ctx.RequestServices.GetRequiredService<IBlogService>();
             var projects = ctx.RequestServices.GetRequiredService<IProjectService>();
+            var links = ctx.RequestServices.GetRequiredService<IPhipesBlogLinks>();
             var baseUrl = $"{ctx.Request.Scheme}://{ctx.Request.Host}";
 
             var sb = new StringBuilder();
@@ -36,17 +38,17 @@ public static class PhipesBlogSeoEndpoints
             }
 
             Url("/", null, "weekly", "1.0");
-            Url("/proyectos", null, "weekly", "0.8");
-            Url("/blog", null, "weekly", "0.8");
-            Url("/contacto", null, "monthly", "0.5");
+            Url(links.Projects, null, "weekly", "0.8");
+            Url(links.Blog, null, "weekly", "0.8");
+            Url(links.Contact, null, "monthly", "0.5");
 
             var posts = await blog.GetPublishedAsync(1, 1000, ct: ctx.RequestAborted);
             foreach (var p in posts.Items)
-                Url($"/blog/{p.Slug}", p.PublishedAt, "monthly", "0.7");
+                Url(links.BlogPost(p.Slug), p.PublishedAt, "monthly", "0.7");
 
             var projs = await projects.GetPublishedAsync(1, 1000, ct: ctx.RequestAborted);
             foreach (var p in projs.Items)
-                Url($"/proyectos/{p.Slug}", null, "monthly", "0.7");
+                Url(links.ProjectDetail(p.Slug), null, "monthly", "0.7");
 
             sb.AppendLine("</urlset>");
             return Results.Content(sb.ToString(), "application/xml; charset=utf-8");
@@ -54,11 +56,12 @@ public static class PhipesBlogSeoEndpoints
 
         endpoints.MapGet("/robots.txt", (HttpContext ctx) =>
         {
+            var links = ctx.RequestServices.GetRequiredService<IPhipesBlogLinks>();
             var baseUrl = $"{ctx.Request.Scheme}://{ctx.Request.Host}";
             var body = string.Join('\n',
                 "User-agent: *",
                 "Allow: /",
-                "Disallow: /admin",
+                $"Disallow: {links.Admin}",
                 "Disallow: /ingresar",
                 "Disallow: /registro",
                 "",

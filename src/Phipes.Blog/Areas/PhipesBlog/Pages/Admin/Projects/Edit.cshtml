@@ -1,5 +1,6 @@
 @page "/admin/projects/edit"
 @model Phipes.Blog.Areas.PhipesBlog.Pages.Admin.Projects.EditModel
+@inject IPhipesBlogLinks Links
 @{
     ViewData["Title"] = Model.IsNew ? "Nuevo proyecto" : "Editar proyecto";
 }
@@ -80,7 +81,7 @@
                         <input asp-for="TagsCsv" class="form-control" />
                     </div>
                     <button type="submit" class="btn btn-primary w-100">Guardar</button>
-                    <a href="/admin/projects" class="btn btn-link w-100">Cancelar</a>
+                    <a href="@Links.AdminProjects" class="btn btn-link w-100">Cancelar</a>
                 </div>
             </div>
         </div>

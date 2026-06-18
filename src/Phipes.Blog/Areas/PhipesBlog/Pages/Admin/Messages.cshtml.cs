@@ -1,11 +1,12 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Phipes.Blog.Domain;
+using Phipes.Blog.Routing;
 using Phipes.Blog.Services;
 
 namespace Phipes.Blog.Areas.PhipesBlog.Pages.Admin;
 
-public sealed class MessagesModel(IContactService contact) : PageModel
+public sealed class MessagesModel(IContactService contact, IPhipesBlogLinks links) : PageModel
 {
     public PagedResult<ContactMessage> Messages { get; private set; } = default!;
     [BindProperty(SupportsGet = true, Name = "page")] public int PageNumber { get; set; } = 1;
@@ -22,7 +23,7 @@ public sealed class MessagesModel(IContactService contact) : PageModel
     public async Task<IActionResult> OnPostAsync(int id, ContactMessageStatus status, string? f, CancellationToken ct)
     {
         await contact.SetStatusAsync(id, status, ct);
-        return Redirect($"/admin/messages?f={f ?? "new"}");
+        return Redirect(links.AdminMessages(f ?? "new"));
     }
 
     private static ContactMessageStatus? MapFilter(string? f) => f switch
