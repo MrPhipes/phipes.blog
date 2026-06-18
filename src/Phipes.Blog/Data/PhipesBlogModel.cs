@@ -160,7 +160,11 @@ public static class PhipesBlogModel
         foreach (var entry in tracker.Entries())
         {
             if (entry.State != EntityState.Added) continue;
-            if (entry.Metadata.FindProperty("TenantId") is null) continue;
+
+            // Solo las entidades del blog llevan TenantId string. Un host puede tener otras entidades con
+            // un TenantId de otro tipo (ej. el Catálogo de Lighthouse usa Guid): esas no se tocan.
+            var property = entry.Metadata.FindProperty("TenantId");
+            if (property is null || property.ClrType != typeof(string)) continue;
 
             var current = (string?)entry.Property("TenantId").CurrentValue;
             if (string.IsNullOrEmpty(current))
