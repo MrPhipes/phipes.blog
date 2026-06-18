@@ -1,8 +1,32 @@
 @page "/proyectos/{slug}"
+@using System.Text.Json
+@using System.Text.Encodings.Web
+@inject Phipes.Blog.Services.IBioService DetailBioSvc
 @model Phipes.Blog.Areas.PhipesBlog.Pages.Projects.DetailModel
 @{
-    ViewData["Title"] = Model.Project.Title;
     var p = Model.Project;
+    var detailBio = await DetailBioSvc.GetAsync();
+    ViewData["Title"] = p.Title;
+    ViewData["Description"] = !string.IsNullOrWhiteSpace(p.Outcome) ? p.Outcome.Trim()
+        : (!string.IsNullOrWhiteSpace(p.Summary) ? p.Summary.Trim() : p.Title);
+
+    var baseUrl = $"{Model.Request.Scheme}://{Model.Request.Host}";
+    var coverAbs = string.IsNullOrEmpty(p.CoverImageUrl) ? null
+        : (p.CoverImageUrl.StartsWith("http") ? p.CoverImageUrl : baseUrl + p.CoverImageUrl);
+
+    var work = new Dictionary<string, object?>
+    {
+        ["@context"] = "https://schema.org",
+        ["@type"] = "CreativeWork",
+        ["name"] = p.Title,
+        ["description"] = !string.IsNullOrWhiteSpace(p.Summary) ? p.Summary.Trim() : p.Outcome,
+        ["image"] = coverAbs,
+        ["url"] = $"{baseUrl}/proyectos/{p.Slug}",
+        ["author"] = new Dictionary<string, object?> { ["@type"] = "Person", ["name"] = detailBio?.DisplayName },
+        ["keywords"] = p.TechStack.Count > 0 ? string.Join(", ", p.TechStack) : null
+    };
+    ViewData["JsonLd"] = JsonSerializer.Serialize(work,
+        new JsonSerializerOptions { DefaultIgnoreCondition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping });
 }
 
 <div class="row">
@@ -14,7 +38,7 @@
         }
         @if (!string.IsNullOrEmpty(p.CoverImageUrl))
         {
-            <img src="@p.CoverImageUrl" alt="" class="pb-cover my-3" />
+            <img src="@p.CoverImageUrl" alt="@p.Title" class="pb-cover my-3" width="760" height="400" />
         }
         <div class="pb-content">
             @Html.Raw(p.BodyHtml)

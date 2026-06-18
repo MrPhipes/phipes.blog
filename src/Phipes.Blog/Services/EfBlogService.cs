@@ -161,12 +161,16 @@ public sealed class EfBlogService(
         return Math.Max(1, (int)Math.Ceiling(words / 200.0));
     }
 
+    // Si el valor persistido es 0 (p.ej. contenido importado sin recalcular), se estima al vuelo.
+    private static int ReadingOf(BlogPost p) =>
+        p.ReadingMinutes > 0 ? p.ReadingMinutes : EstimateReadingMinutes(p.BodyMarkdown);
+
     private static PostListItem ToListItem(BlogPost p) => new(
         p.Id, p.Slug, p.Title, p.Summary, p.CoverImageUrl, p.PublishedAt, p.AuthorDisplayName,
-        p.ReadingMinutes, p.Categories.Select(c => c.Name).ToList(), p.Tags.Select(t => t.Name).ToList());
+        ReadingOf(p), p.Categories.Select(c => c.Name).ToList(), p.Tags.Select(t => t.Name).ToList());
 
     private PostDetail ToDetail(BlogPost p) => new(
         p.Id, p.Slug, p.Title, p.Summary, markdown.ToHtml(p.BodyMarkdown), p.CoverImageUrl,
-        p.PublishedAt, p.AuthorDisplayName, p.ReadingMinutes,
+        p.PublishedAt, p.AuthorDisplayName, ReadingOf(p),
         p.Categories.Select(c => c.Name).ToList(), p.Tags.Select(t => t.Name).ToList());
 }

@@ -47,6 +47,7 @@ public sealed class MarkdownContentImporter(IPhipesBlogDbContext db, ILogger<Mar
                 Title = fm.Str("title") ?? slug,
                 Summary = fm.Str("summary") ?? string.Empty,
                 BodyMarkdown = body,
+                ReadingMinutes = Math.Max(1, (int)Math.Ceiling(body.Split(' ', '\n', '\r', '\t').Count(s => s.Length > 0) / 200.0)),
                 CoverImageUrl = fm.Str("coverImageUrl"),
                 AuthorDisplayName = fm.Str("authorDisplayName") ?? string.Empty,
                 IsFeatured = fm.Bool("isFeatured"),

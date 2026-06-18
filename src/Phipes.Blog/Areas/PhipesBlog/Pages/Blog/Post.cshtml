@@ -1,7 +1,34 @@
 @page "/blog/{slug}"
+@using System.Text.Json
+@using System.Text.Encodings.Web
 @model Phipes.Blog.Areas.PhipesBlog.Pages.Blog.PostModel
 @{
-    ViewData["Title"] = Model.Post.Title;
+    var post = Model.Post;
+    ViewData["Title"] = post.Title;
+    ViewData["OgType"] = "article";
+    ViewData["Description"] = string.IsNullOrWhiteSpace(post.Summary)
+        ? post.Title : post.Summary.Trim();
+
+    var baseUrl = $"{Model.Request.Scheme}://{Model.Request.Host}";
+    var coverAbs = string.IsNullOrEmpty(post.CoverImageUrl) ? null
+        : (post.CoverImageUrl.StartsWith("http") ? post.CoverImageUrl : baseUrl + post.CoverImageUrl);
+    if (coverAbs is not null && !post.CoverImageUrl!.EndsWith(".svg", StringComparison.OrdinalIgnoreCase))
+        ViewData["OgImage"] = post.CoverImageUrl;
+
+    var article = new Dictionary<string, object?>
+    {
+        ["@context"] = "https://schema.org",
+        ["@type"] = "BlogPosting",
+        ["headline"] = post.Title,
+        ["description"] = string.IsNullOrWhiteSpace(post.Summary) ? null : post.Summary.Trim(),
+        ["image"] = coverAbs,
+        ["datePublished"] = post.PublishedAt?.ToString("yyyy-MM-dd"),
+        ["author"] = new Dictionary<string, object?> { ["@type"] = "Person", ["name"] = post.AuthorDisplayName },
+        ["mainEntityOfPage"] = $"{baseUrl}/blog/{post.Slug}",
+        ["keywords"] = post.Tags.Count > 0 ? string.Join(", ", post.Tags) : null
+    };
+    ViewData["JsonLd"] = JsonSerializer.Serialize(article,
+        new JsonSerializerOptions { DefaultIgnoreCondition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping });
 }
 
 <article class="pb-article mx-auto" style="max-width: 760px;">
@@ -24,7 +51,7 @@
 
     @if (!string.IsNullOrEmpty(Model.Post.CoverImageUrl))
     {
-        <img src="@Model.Post.CoverImageUrl" alt="" class="pb-cover mb-4" />
+        <img src="@Model.Post.CoverImageUrl" alt="@Model.Post.Title" class="pb-cover mb-4" width="760" height="400" />
     }
 
     <div class="pb-content">

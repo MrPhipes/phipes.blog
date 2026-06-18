@@ -2,10 +2,16 @@
 @model Phipes.Blog.Areas.PhipesBlog.Pages.ContactModel
 @{
     ViewData["Title"] = "Contacto";
+    ViewData["Description"] = "¿Tienes un proyecto de desarrollo .NET, una integración o automatización en mente? Escríbeme y conversemos.";
 }
 
 <div class="mx-auto" style="max-width: 640px;">
-    <h1 class="mb-4">Contacto</h1>
+    <h1 class="mb-3">Contacto</h1>
+    <p class="text-muted mb-4">
+        ¿Tienes un proyecto en mente —desarrollo a medida en <strong>.NET</strong>, una integración con tu ERP,
+        automatización o asesoría en control de gestión? Cuéntame el problema de negocio que quieres resolver y
+        te respondo dentro de 1–2 días hábiles. Llena el formulario y me llega directo, sin intermediarios.
+    </p>
 
     @if (Model.Sent)
     {

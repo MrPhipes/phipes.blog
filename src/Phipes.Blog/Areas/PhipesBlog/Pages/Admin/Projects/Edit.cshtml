@@ -34,6 +34,7 @@
             <div class="mb-3">
                 <label asp-for="Input.BodyMarkdown" class="form-label">Caso (Markdown)</label>
                 <textarea asp-for="Input.BodyMarkdown" class="form-control font-monospace" rows="16"></textarea>
+                <div class="form-text">Editor con vista previa: usa el botón de ojo en la barra para alternar el render.</div>
             </div>
             <div class="mb-3">
                 <label asp-for="HighlightsLines" class="form-label">Logros (uno por línea)</label>
@@ -85,3 +86,29 @@
         </div>
     </div>
 </form>
+
+@section Head {
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/easymde@2.18.0/dist/easymde.min.css"
+          integrity="sha384-uqD/OYCNfagd1EgXMgl5QedTD5K+B3e9b8GYo/41t7+Serf7CBxvl+tU1gHd+qd1" crossorigin="anonymous" />
+}
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/easymde@2.18.0/dist/easymde.min.js"
+            integrity="sha384-KtB38COewxfrhJxoN2d+olxJAeT08LF8cVZ6DQ8Poqu89zIptqO6zAXoIxpGNWYE" crossorigin="anonymous"></script>
+    <script>
+        // Editor Markdown con vista previa. Si el CDN no carga, el textarea normal sigue funcionando.
+        (function () {
+            var el = document.getElementById('Input_BodyMarkdown');
+            if (el && window.EasyMDE) {
+                new EasyMDE({
+                    element: el,
+                    spellChecker: false,
+                    autoDownloadFontAwesome: false,
+                    status: ['lines', 'words'],
+                    toolbar: ['bold', 'italic', 'heading', '|', 'quote', 'unordered-list', 'ordered-list', '|',
+                              'link', 'image', 'code', 'table', '|', 'preview', 'side-by-side', 'fullscreen', '|', 'guide']
+                });
+            }
+        })();
+    </script>
+}
